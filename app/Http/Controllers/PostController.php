@@ -41,6 +41,7 @@ class PostController extends Controller
         $post->title = $request->title;
         $post->description = $request->description;
         $post->image = $file_name;
+        $post->image_description = $request->image_description;
         $post->save();
     
         // Redirect to the posts index page with a success message
@@ -64,6 +65,7 @@ class PostController extends Controller
             'title' => 'required',
             'description' => 'required',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image_description' => 'nullable|string',
         ]);
 
         $input = $request->all();

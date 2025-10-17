@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h1>Edit Post</h1>
+    <h1 style="font-family: 'Merienda'; color: white;"> <strong>Edit Post</strong></h1>
 
     @if ($errors->any())
         <div class="alert alert-danger">
@@ -20,27 +20,34 @@
         @method('PUT')
 
         <div class="mb-3">
-            <label>Title:</label>
+            <label style="color: white;">Title:</label>
             <input type="text" name="title" class="form-control" value="{{ $post->title }}">
         </div>
 
         <div class="mb-3">
-            <label>Description:</label>
-            <textarea name="description" class="form-control">{{ $post->description }}</textarea>
+            <label style="color: white;">Description:</label>
+            <textarea name="description" class="form-control" rows="10" >{{ $post->description }}</textarea>
+        </div>
+
+       <div class="row mb-3">
+            <div class="col-md-3 text-center">
+                <label style="color: white;">Current Image:</label><br>
+                <img src="{{ asset('images/'.$post->image) }}" width="250" class="rounded shadow">
+            </div>
+
+            <div class="col-md-9">
+                <label style="color: white;">New Image (optional):</label>
+                <input type="file" name="image" class="form-control mt-1">
+            </div>
         </div>
 
         <div class="mb-3">
-            <label>Current Image:</label><br>
-            <img src="{{ asset('images/'.$post->image) }}" width="150">
+            <label style="color: white;">Image Description:</label>
+            <input type="text" name="image_description" class="form-control mt-1" value="{{ $post->image_description }}">
         </div>
 
-        <div class="mb-3">
-            <label>New Image (optional):</label>
-            <input type="file" name="image" class="form-control">
-        </div>
-
-        <button type="submit" class="btn btn-primary">Update Post</button>
-        <a href="{{ route('posts.index') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-success"><i class="bi bi-pencil-square" style="font-size: 1rem;"></i> Update Post</button>
+        <a href="{{ route('posts.index') }}" class="btn btn-secondary"> <i class="bi bi-arrow-left-circle" style="font-size: 1rem;"></i> Back</a>
     </form>
 </div>
 @endsection
